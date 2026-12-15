@@ -168,6 +168,7 @@ port 8787, which the emulator reaches as `10.0.2.2`:
 
 ```bash
 ./gradlew test             # JVM unit tests: fake transport, fake clock, no network
+./gradlew apiCheck         # fail if public API changed without updating .api dumps (run ./gradlew apiDump to update)
 ./gradlew lint assembleRelease
 ```
 
