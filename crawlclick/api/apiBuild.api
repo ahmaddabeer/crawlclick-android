@@ -1,0 +1,300 @@
+public final class com/crawlclick/BackendConversions {
+	public fun <init> (Ljava/lang/String;Lcom/crawlclick/Transport;J)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/crawlclick/Transport;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun send (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/crawlclick/CapturedClick {
+	public fun <init> (Ljava/lang/String;J)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun copy (Ljava/lang/String;J)Lcom/crawlclick/CapturedClick;
+	public static synthetic fun copy$default (Lcom/crawlclick/CapturedClick;Ljava/lang/String;JILjava/lang/Object;)Lcom/crawlclick/CapturedClick;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCapturedAtMillis ()J
+	public final fun getClickId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ClickCapture {
+	public static final field Companion Lcom/crawlclick/ClickCapture$Companion;
+	public fun <init> (Lcom/crawlclick/ClickStore;Lcom/crawlclick/Clock;)V
+	public synthetic fun <init> (Lcom/crawlclick/ClickStore;Lcom/crawlclick/Clock;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun capture (Landroid/content/Intent;)Ljava/lang/String;
+	public final fun capture (Ljava/lang/String;)Ljava/lang/String;
+	public final fun consume (J)Lcom/crawlclick/CapturedClick;
+	public final fun pending (J)Lcom/crawlclick/CapturedClick;
+}
+
+public final class com/crawlclick/ClickCapture$Companion {
+	public final fun clickIdFrom (Ljava/lang/String;)Ljava/lang/String;
+	public final fun isClickId (Ljava/lang/String;)Z
+}
+
+public abstract interface class com/crawlclick/ClickStore {
+	public abstract fun clear ()V
+	public abstract fun read ()Lcom/crawlclick/CapturedClick;
+	public abstract fun write (Lcom/crawlclick/CapturedClick;)V
+}
+
+public abstract interface class com/crawlclick/Clock {
+	public static final field Companion Lcom/crawlclick/Clock$Companion;
+	public abstract fun nowMillis ()J
+}
+
+public final class com/crawlclick/Clock$Companion {
+	public final fun getSystem ()Lcom/crawlclick/Clock;
+}
+
+public abstract interface class com/crawlclick/ConfirmResult {
+}
+
+public final class com/crawlclick/ConfirmResult$AlreadyConfirmed : com/crawlclick/ConfirmResult {
+	public static final field INSTANCE Lcom/crawlclick/ConfirmResult$AlreadyConfirmed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConfirmResult$BackendError : com/crawlclick/ConfirmResult {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/crawlclick/ConfirmResult$BackendError;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConfirmResult$BackendError;IILjava/lang/Object;)Lcom/crawlclick/ConfirmResult$BackendError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConfirmResult$Confirmed : com/crawlclick/ConfirmResult {
+	public fun <init> (Lcom/crawlclick/ReceiptOutcome;)V
+	public final fun component1 ()Lcom/crawlclick/ReceiptOutcome;
+	public final fun copy (Lcom/crawlclick/ReceiptOutcome;)Lcom/crawlclick/ConfirmResult$Confirmed;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConfirmResult$Confirmed;Lcom/crawlclick/ReceiptOutcome;ILjava/lang/Object;)Lcom/crawlclick/ConfirmResult$Confirmed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOutcome ()Lcom/crawlclick/ReceiptOutcome;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConfirmResult$Expired : com/crawlclick/ConfirmResult {
+	public static final field INSTANCE Lcom/crawlclick/ConfirmResult$Expired;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConfirmResult$TransportFailed : com/crawlclick/ConfirmResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/crawlclick/ConfirmResult$TransportFailed;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConfirmResult$TransportFailed;Ljava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/ConfirmResult$TransportFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/crawlclick/ConversionSendResult {
+}
+
+public final class com/crawlclick/ConversionSendResult$InvalidClickId : com/crawlclick/ConversionSendResult {
+	public static final field INSTANCE Lcom/crawlclick/ConversionSendResult$InvalidClickId;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConversionSendResult$Rejected : com/crawlclick/ConversionSendResult {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcom/crawlclick/ConversionSendResult$Rejected;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConversionSendResult$Rejected;ILjava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/ConversionSendResult$Rejected;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConversionSendResult$Sent : com/crawlclick/ConversionSendResult {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcom/crawlclick/ConversionSendResult$Sent;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConversionSendResult$Sent;ILjava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/ConversionSendResult$Sent;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getStatus ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ConversionSendResult$TransportFailed : com/crawlclick/ConversionSendResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/crawlclick/ConversionSendResult$TransportFailed;
+	public static synthetic fun copy$default (Lcom/crawlclick/ConversionSendResult$TransportFailed;Ljava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/ConversionSendResult$TransportFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/DecideRequest {
+	public static final field Companion Lcom/crawlclick/DecideRequest$Companion;
+	public static final field MAX_QUERY_LENGTH I
+	public static final field MAX_TOPICS I
+	public static final field MAX_TOPIC_LENGTH I
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;)Lcom/crawlclick/DecideRequest;
+	public static synthetic fun copy$default (Lcom/crawlclick/DecideRequest;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Lcom/crawlclick/DecideRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuery ()Ljava/lang/String;
+	public final fun getSafe ()Ljava/lang/Boolean;
+	public final fun getTopics ()Ljava/util/List;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getWithinLimits ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/DecideRequest$Companion {
+}
+
+public final class com/crawlclick/Disclosure {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/crawlclick/Disclosure;
+	public static synthetic fun copy$default (Lcom/crawlclick/Disclosure;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/Disclosure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdvertiser ()Ljava/lang/String;
+	public final fun getClaim ()Ljava/lang/String;
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getPassage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/ExposureTracker {
+	public fun <init> (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;FJ)V
+	public synthetic fun <init> (Lkotlinx/coroutines/CoroutineScope;Lkotlin/jvm/functions/Function1;FJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getFired ()Z
+	public final fun stop ()V
+	public final fun update (F)V
+}
+
+public final class com/crawlclick/Fill {
+	public static final field Companion Lcom/crawlclick/Fill$Companion;
+	public fun <init> (Ljava/lang/String;JZLcom/crawlclick/Disclosure;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()Z
+	public final fun component4 ()Lcom/crawlclick/Disclosure;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()J
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;JZLcom/crawlclick/Disclosure;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;)Lcom/crawlclick/Fill;
+	public static synthetic fun copy$default (Lcom/crawlclick/Fill;Ljava/lang/String;JZLcom/crawlclick/Disclosure;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;ILjava/lang/Object;)Lcom/crawlclick/Fill;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCampaignId ()Ljava/lang/String;
+	public final fun getCreativeId ()Ljava/lang/String;
+	public final fun getDecisionId ()Ljava/lang/String;
+	public final fun getDisclosure ()Lcom/crawlclick/Disclosure;
+	public final fun getExpiresAt ()J
+	public final fun getLandingUrl ()Ljava/lang/String;
+	public final fun getMarker ()Ljava/lang/String;
+	public final fun getPriceMicros ()J
+	public final fun getSponsored ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/crawlclick/Fill$Companion {
+	public final fun parse (Ljava/lang/String;)Lcom/crawlclick/Fill;
+}
+
+public final class com/crawlclick/Guards {
+	public static final field INSTANCE Lcom/crawlclick/Guards;
+	public final fun backendBaseUrl (Ljava/lang/String;)Ljava/lang/String;
+	public final fun isCrawlClickHost (Ljava/lang/String;)Z
+	public final fun refuseKeyLike (Ljava/lang/Iterable;)V
+}
+
+public final class com/crawlclick/HttpResponse {
+	public fun <init> (ILjava/lang/String;)V
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getStatus ()I
+}
+
+public final class com/crawlclick/HttpUrlConnectionTransport : com/crawlclick/Transport {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/jvm/functions/Function0;)V
+	public synthetic fun <init> (Lkotlin/jvm/functions/Function0;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun postJson (Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/crawlclick/InMemoryClickStore : com/crawlclick/ClickStore {
+	public fun <init> ()V
+	public fun clear ()V
+	public fun read ()Lcom/crawlclick/CapturedClick;
+	public fun write (Lcom/crawlclick/CapturedClick;)V
+}
+
+public final class com/crawlclick/Placements {
+	public fun <init> (Ljava/lang/String;Lcom/crawlclick/Transport;Lcom/crawlclick/Clock;JJ)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/crawlclick/Transport;Lcom/crawlclick/Clock;JJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun confirm (Lcom/crawlclick/Fill;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun decide (Lcom/crawlclick/DecideRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun decide$default (Lcom/crawlclick/Placements;Lcom/crawlclick/DecideRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun isConfirmed (Ljava/lang/String;)Z
+}
+
+public final class com/crawlclick/ReceiptOutcome : java/lang/Enum {
+	public static final field BUDGET_EXHAUSTED Lcom/crawlclick/ReceiptOutcome;
+	public static final field Companion Lcom/crawlclick/ReceiptOutcome$Companion;
+	public static final field DUPLICATE Lcom/crawlclick/ReceiptOutcome;
+	public static final field EXPIRED Lcom/crawlclick/ReceiptOutcome;
+	public static final field GAVE_UP Lcom/crawlclick/ReceiptOutcome;
+	public static final field RECORDED Lcom/crawlclick/ReceiptOutcome;
+	public static final field REFUSED Lcom/crawlclick/ReceiptOutcome;
+	public static final field UNKNOWN Lcom/crawlclick/ReceiptOutcome;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getWire ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/crawlclick/ReceiptOutcome;
+	public static fun values ()[Lcom/crawlclick/ReceiptOutcome;
+}
+
+public final class com/crawlclick/ReceiptOutcome$Companion {
+	public final fun fromWire (Ljava/lang/String;)Lcom/crawlclick/ReceiptOutcome;
+}
+
+public final class com/crawlclick/SharedPreferencesClickStore : com/crawlclick/ClickStore {
+	public static final field KEY_AT Ljava/lang/String;
+	public static final field KEY_ID Ljava/lang/String;
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/SharedPreferences;)V
+	public fun clear ()V
+	public fun read ()Lcom/crawlclick/CapturedClick;
+	public fun write (Lcom/crawlclick/CapturedClick;)V
+}
+
+public abstract interface class com/crawlclick/Transport {
+	public abstract fun postJson (Ljava/lang/String;Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
