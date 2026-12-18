@@ -24,7 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests
         run: ./gradlew test --console=plain
-      - name: Check public ABI
+      - name: API check (run ./gradlew apiDump to update)
         run: ./gradlew apiCheck --console=plain
       - name: Lint
         run: ./gradlew lint --console=plain

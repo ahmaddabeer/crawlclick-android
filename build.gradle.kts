@@ -33,6 +33,9 @@ subprojects {
 
         val apiBuild = tasks.register<KotlinApiBuildTask>("apiBuild") {
             dependsOn("compileReleaseKotlin", "compileReleaseJavaWithJavac")
+            // These are AGP-internal output paths (built-in Kotlin: built_in_kotlinc/.../compileReleaseKotlin).
+            // They may move when AGP is upgraded. If they stop existing, apiBuild would dump an
+            // empty API, so re-check these paths after every AGP bump.
             inputClassesDirs.from(
                 layout.buildDirectory.dir("intermediates/built_in_kotlinc/release/compileReleaseKotlin/classes"),
                 layout.buildDirectory.dir("intermediates/javac/release/compileReleaseJavaWithJavac/classes"),
