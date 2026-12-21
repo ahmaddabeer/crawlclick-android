@@ -1,5 +1,8 @@
 # CrawlClick for Android
 
+[![CI](https://github.com/crawlclick/crawlclick-android/actions/workflows/ci.yml/badge.svg)](https://github.com/crawlclick/crawlclick-android/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/crawlclick/crawlclick-android)](LICENSE)
+
 Show CrawlClick sponsored placements in an Android chat app, and keep CrawlClick Earn clicks for
 conversion reporting, from Kotlin and Jetpack Compose.
 
@@ -186,3 +189,11 @@ JDK 17 or later. Tests never touch the network or need a device.
 CrawlClick bills and pays for confirmed serves. It never promises a click, a conversion, a
 citation or a ranking. Prices and partner terms are at
 [www.crawlclick.com/pricing](https://www.crawlclick.com/pricing/).
+
+## Releasing
+
+1. Record changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+2. To release, rename that section to `## [X.Y.Z] - YYYY-MM-DD` (the current `## 0.1.0 (unreleased)` heading must become `## [0.1.0] - YYYY-MM-DD` for the first release) and merge it.
+3. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow publishes a GitHub Release with that changelog section as its notes, and fails if the section is missing.
